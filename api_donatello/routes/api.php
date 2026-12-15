@@ -5,6 +5,12 @@ use App\Http\Controllers\api\UsuarioController;
 use App\Http\Controllers\api\TurnoController;
 use App\Http\Controllers\api\InscripcionController;
 use App\Http\Controllers\api\EntidadController;
+use App\Http\Controllers\Api\CampaniaController;
+use App\Http\Controllers\Api\DonacionController;
+use App\Http\Controllers\Api\DonanteController;
+use App\Http\Controllers\Api\LineaDonacionController;
+use App\Http\Controllers\Api\PuntoRecogidaController;
+
 
 Route::get('/usuarios', [UsuarioController::class, 'index']);
 Route::get('/usuarios/{id}', [UsuarioController::class, 'show']);
@@ -29,3 +35,11 @@ Route::get('/inscripciones/{id}', [InscripcionController::class, 'show']);
 Route::post('/inscripciones', [InscripcionController::class, 'store']);
 Route::put('/inscripciones/{id}', [InscripcionController::class, 'update']);
 Route::delete('/inscripciones/{id}', [InscripcionController::class, 'destroy']);
+
+
+
+Route::apiResource('campanias', CampaniaController::class)->parameters(['campanias' => 'id']);
+Route::apiResource('donantes', DonanteController::class)->parameters(['donantes' => 'id']);
+Route::apiResource('puntos-recogida', PuntoRecogidaController::class)->parameters(['puntos-recogida' => 'id']);
+Route::apiResource('donaciones', DonacionController::class)->parameters(['donaciones' => 'id']);
+Route::apiResource('lineas-donacion', LineaDonacionController::class)->parameters(['lineas-donacion' => 'id']);

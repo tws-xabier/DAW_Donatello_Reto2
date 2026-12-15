@@ -1,0 +1,27 @@
+info:
+  name: Put de donante
+  type: http
+  seq: 1
+
+http:
+  method: PUT
+  url: http://localhost:8000/api/donantes/1
+  body:
+    type: json
+    data: |2-
+        {
+          "nombre": "Jihan",
+          "tipo": "comercio",
+          "email": "info@ibarra.example",
+          "telefono": "944100002",
+          "created_at": "2026-12-11T12:16:43.000000Z",
+          "updated_at": "2026-12-11T12:16:43.000000Z"
+        }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

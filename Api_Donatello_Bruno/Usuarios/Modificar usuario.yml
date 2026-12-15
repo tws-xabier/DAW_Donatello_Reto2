@@ -1,0 +1,31 @@
+info:
+  name: Modificar usuario
+  type: http
+  seq: 1
+
+http:
+  method: PUT
+  url: http://127.0.0.1:8000/api/usuarios/17
+  body:
+    type: json
+    data: |-
+      {
+          "nombre": "jihan",
+          "apellidos": "Coordinación",
+          "email": "jihan@liasagarus.eus",
+          "password": "123",
+          "telefono": "600000001",
+          "rol": "coordinacion",
+          "entidad_id": null,
+          "activo": true,
+          "created_at": "2026-12-14T10:52:43.000000Z",
+          "updated_at": "2026-12-14T10:52:43.000000Z"
+        }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

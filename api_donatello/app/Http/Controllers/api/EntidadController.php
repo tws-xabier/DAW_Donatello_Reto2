@@ -13,8 +13,9 @@ class EntidadController extends Controller
      */
     public function index()
     {
-        $entidad = Entidad::all();
-        return response()->json($entidad);
+        $entidades = Entidad::all();
+
+        return response()->json($entidades, 200);
     }
 
     /**
@@ -22,20 +23,35 @@ class EntidadController extends Controller
      */
     public function store(Request $request)
     {
-        
+        $entidad = Entidad::create([
+            'nombre' => $request->input('nombre'),
+            'cif' => $request->input('cif'),
+            'tipo' => $request->input('tipo'),
+            'direccion' => $request->input('direccion'),
+            'telefono' => $request->input('telefono'),
+            'persona_contacto' => $request->input('persona_contacto'),
+            'familias_atendidas' => $request->input('familias_atendidas')
+        ]);
+
+        return response()->json([
+            'mensaje' => 'Entidad creada correctamente',
+            'entidad' => $entidad
+        ], 201);
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show($id)
     {
         $entidad = Entidad::find($id);
+
         if ($entidad == null) {
             return response()->json([
                 'mensaje' => 'Entidad no encontrada'
             ], 404);
         }
+
         return response()->json($entidad, 200);
     }
 
@@ -44,7 +60,28 @@ class EntidadController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $entidad = Entidad::find($id);
+
+        if ($entidad == null) {
+            return response()->json([
+                'mensaje' => 'Entidad no encontrada'
+            ], 404);
+        }
+
+        $entidad->update([
+            'nombre' => $request->input('nombre'),
+            'cif' => $request->input('cif'),
+            'tipo' => $request->input('tipo'),
+            'direccion' => $request->input('direccion'),
+            'telefono' => $request->input('telefono'),
+            'persona_contacto' => $request->input('persona_contacto'),
+            'familias_atendidas' => $request->input('familias_atendidas')
+        ]);
+
+        return response()->json([
+            'mensaje' => 'Entidad actualizada correctamente',
+            'entidad' => $entidad
+        ], 200);
     }
 
     /**
@@ -52,6 +89,18 @@ class EntidadController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $entidad = Entidad::find($id);
+
+        if ($entidad == null) {
+            return response()->json([
+                'mensaje' => 'Entidad no encontrada'
+            ], 404);
+        }
+
+        $entidad->delete();
+
+        return response()->json([
+            'mensaje' => 'Entidad eliminada correctamente'
+        ], 200);
     }
 }

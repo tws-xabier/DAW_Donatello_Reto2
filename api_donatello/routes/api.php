@@ -24,7 +24,7 @@ Route::apiResource('campanias', CampaniaController::class)->parameters(['campani
 
 Route::apiResource('donantes', DonanteController::class)->parameters(['donantes' => 'id']);
 
-Route::apiResource('puntos-recogida', PuntoRecogidaController::class)->parameters(['puntos-recogida' => 'id']);
+Route::apiResource('PuntoRecogida', PuntoRecogidaController::class)->parameters(['PuntoRecogida' => 'id']);
 
 Route::apiResource('donaciones', DonacionController::class)->parameters(['donaciones' => 'id']);
 

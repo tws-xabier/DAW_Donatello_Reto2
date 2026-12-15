@@ -1,12 +1,11 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Http\Controllers\api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Campania;
+use Illuminate\Http\Request;
 use App\Models\Donacion;
 use Illuminate\Database\QueryException;
-use Illuminate\Http\Request;
 
 class DonacionController extends Controller
 {
@@ -15,9 +14,10 @@ class DonacionController extends Controller
      */
     public function index()
     {
-         $donaciones = Donacion::with(['donante:id,nombre', 'campania:id,nombre'])
-            ->orderByDesc('fecha')
-            ->get();
+        $donaciones = Donacion::with([
+            'donante:id,nombre',
+            'campania:id,nombre'
+        ])->orderByDesc('fecha')->get();
 
         return response()->json($donaciones, 200);
     }
@@ -46,9 +46,9 @@ class DonacionController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show($id)
     {
-        $donacion = Donacion::witch([
+        $donacion = Donacion::with([
             'donante',
             'campania:id,nombre',
             'puntoRecogida:id,nombre',
@@ -56,18 +56,19 @@ class DonacionController extends Controller
             'linea.producto:id,nombre,unidad'
         ])->find($id);
 
-        if($donacion == null){
+        if ($donacion == null) {
             return response()->json([
                 'mensaje' => 'Donación no encontrada'
             ], 404);
         }
+
         return response()->json($donacion, 200);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, string $id)
     {
         $donacion = Donacion::find($id);
 
@@ -77,7 +78,7 @@ class DonacionController extends Controller
             ], 404);
         }
 
-        $datos = $request -> validate([
+        $datos = $request->validate([
             'donante_id' => 'required|exists:Donante,id',
             'campania_id' => 'nullable|exists:Campania,id',
             'punto_recogida_id' => 'nullable|exists:Punto_recogida,id',
@@ -85,11 +86,11 @@ class DonacionController extends Controller
             'fecha' => 'required|date'
         ]);
 
-        $donacion -> update($datos);
+        $donacion->update($datos);
 
         return response()->json([
             'mensaje' => 'Donación modificada correctamente',
-            'donación' => $donacion
+            'donacion' => $donacion
         ], 200);
     }
 

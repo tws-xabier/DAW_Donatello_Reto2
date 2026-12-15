@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Http\Controllers\api;
 
 use App\Http\Controllers\Controller;
-use App\Models\LineaDonacion;
 use Illuminate\Http\Request;
+use App\Models\LineaDonacion;
 
 class LineaDonacionController extends Controller
 {
@@ -45,7 +45,7 @@ class LineaDonacionController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show($id)
     {
         $linea = LineaDonacion::with('producto:id,nombre,unidad')->find($id);
 

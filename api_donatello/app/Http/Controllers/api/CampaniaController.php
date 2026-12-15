@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Http\Controllers\api;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
 use App\Models\Campania;
 use Illuminate\Database\QueryException;
-use Illuminate\Http\Request;
 
 class CampaniaController extends Controller
 {
@@ -15,7 +15,6 @@ class CampaniaController extends Controller
     public function index()
     {
         $campanias = Campania::all();
-
         return response()->json($campanias, 200);
     }
 
@@ -45,9 +44,9 @@ class CampaniaController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show($id)
     {
-          $campania = Campania::with('puntosRecogida')->find($id);
+        $campania = Campania::find($id);
 
         if ($campania == null) {
             return response()->json([
@@ -94,7 +93,7 @@ class CampaniaController extends Controller
      */
     public function destroy(string $id)
     {
-          $campania = Campania::find($id);
+        $campania = Campania::find($id);
 
         if ($campania == null) {
             return response()->json([

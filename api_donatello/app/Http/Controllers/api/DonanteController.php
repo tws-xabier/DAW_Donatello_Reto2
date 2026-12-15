@@ -1,28 +1,33 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Http\Controllers\api;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
 use App\Models\Donante;
 use Illuminate\Database\QueryException;
-use Illuminate\Http\Request;
 
 class DonanteController extends Controller
 {
+    /**
+     * Display a listing of the resource.
+     */
     public function index()
     {
         $donantes = Donante::all();
-
         return response()->json($donantes, 200);
     }
 
+    /**
+     * Store a newly created resource in storage.
+     */
     public function store(Request $request)
     {
         $datos = $request->validate([
             'nombre' => 'required|string|max:150',
             'tipo' => 'required|in:particular,comercio,empresa,institucion',
             'email' => 'nullable|email|max:255',
-            'telefono' => 'nullable|string|max:20',
+            'telefono' => 'nullable|string|max:20'
         ]);
 
         $donante = Donante::create($datos);
@@ -33,7 +38,10 @@ class DonanteController extends Controller
         ], 201);
     }
 
-    public function show(string $id)
+    /**
+     * Display the specified resource.
+     */
+    public function show($id)
     {
         $donante = Donante::find($id);
 
@@ -46,6 +54,9 @@ class DonanteController extends Controller
         return response()->json($donante, 200);
     }
 
+    /**
+     * Update the specified resource in storage.
+     */
     public function update(Request $request, string $id)
     {
         $donante = Donante::find($id);
@@ -71,6 +82,9 @@ class DonanteController extends Controller
         ], 200);
     }
 
+    /**
+     * Remove the specified resource from storage.
+     */
     public function destroy(string $id)
     {
         $donante = Donante::find($id);

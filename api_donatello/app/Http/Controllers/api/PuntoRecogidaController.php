@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Http\Controllers\api;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
 use App\Models\PuntoRecogida;
 use Illuminate\Database\QueryException;
-use Illuminate\Http\Request;
 
 class PuntoRecogidaController extends Controller
 {
@@ -44,7 +44,7 @@ class PuntoRecogidaController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show($id)
     {
         $punto = PuntoRecogida::with('campania:id,nombre')->find($id);
 

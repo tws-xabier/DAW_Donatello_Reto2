@@ -23,14 +23,16 @@ class TurnoController extends Controller
      */
     public function store(Request $request)
     {
-        $turno = Turno::create([
-            'punto_recogida_id' => $request->input('punto_recogida_id'),
-            'fecha' => $request->input('fecha'),
-            'hora_inicio' => $request->input('hora_inicio'),
-            'hora_fin' => $request->input('hora_fin'),
-            'tarea' => $request->input('tarea'),
-            'plazas' => $request->input('plazas')
+        $datos = $request->validate([
+            'punto_recogida_id' => 'required|exists:PuntoRecogida,id',
+            'fecha' => 'required|date',
+            'hora_inicio' => 'required|date_format:H:i',
+            'hora_fin' => 'required|date_format:H:i|after:hora_inicio',
+            'tarea' => 'required|string|max:255',
+            'plazas' => 'required|integer|min:1'
         ]);
+
+        $turno = Turno::create($datos);
 
         return response()->json([
             'mensaje' => 'Turno creado correctamente',
@@ -67,14 +69,16 @@ class TurnoController extends Controller
             ], 404);
         }
 
-        $turno->update([
-            'punto_recogida_id' => $request->input('punto_recogida_id'),
-            'fecha' => $request->input('fecha'),
-            'hora_inicio' => $request->input('hora_inicio'),
-            'hora_fin' => $request->input('hora_fin'),
-            'tarea' => $request->input('tarea'),
-            'plazas' => $request->input('plazas')
+        $datos = $request->validate([
+            'punto_recogida_id' => 'sometimes|required|exists:PuntoRecogida,id',
+            'fecha' => 'sometimes|required|date',
+            'hora_inicio' => 'sometimes|required|date_format:H:i',
+            'hora_fin' => 'sometimes|required|date_format:H:i|after:hora_inicio',
+            'tarea' => 'sometimes|required|string|max:255',
+            'plazas' => 'sometimes|required|integer|min:1'
         ]);
+
+        $turno->update($datos);
 
         return response()->json([
             'mensaje' => 'Turno actualizado correctamente',

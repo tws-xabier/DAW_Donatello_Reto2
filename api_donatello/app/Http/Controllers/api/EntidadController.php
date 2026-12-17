@@ -5,6 +5,8 @@ namespace App\Http\Controllers\api;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Entidad;
+use Illuminate\Validation\Rule;
+
 
 class EntidadController extends Controller
 {
@@ -23,15 +25,17 @@ class EntidadController extends Controller
      */
     public function store(Request $request)
     {
-        $entidad = Entidad::create([
-            'nombre' => $request->input('nombre'),
-            'cif' => $request->input('cif'),
-            'tipo' => $request->input('tipo'),
-            'direccion' => $request->input('direccion'),
-            'telefono' => $request->input('telefono'),
-            'persona_contacto' => $request->input('persona_contacto'),
-            'familias_atendidas' => $request->input('familias_atendidas')
+        $datos = $request->validate([
+            'nombre' => 'required|string|max:150',
+            'cif' => 'required|string|max:20|unique:Entidad,cif',
+            'tipo' => 'required|string|max:50',
+            'direccion' => 'required|string|max:255',
+            'telefono' => 'nullable|string|max:20',
+            'persona_contacto' => 'required|string|max:150',
+            'familias_atendidas' => 'required|integer|min:0'
         ]);
+
+        $entidad = Entidad::create($datos);
 
         return response()->json([
             'mensaje' => 'Entidad creada correctamente',
@@ -68,15 +72,23 @@ class EntidadController extends Controller
             ], 404);
         }
 
-        $entidad->update([
-            'nombre' => $request->input('nombre'),
-            'cif' => $request->input('cif'),
-            'tipo' => $request->input('tipo'),
-            'direccion' => $request->input('direccion'),
-            'telefono' => $request->input('telefono'),
-            'persona_contacto' => $request->input('persona_contacto'),
-            'familias_atendidas' => $request->input('familias_atendidas')
+        $datos = $request->validate([
+            'nombre' => 'sometimes|required|string|max:150',
+            'cif' => [
+                'sometimes',
+                'required',
+                'string',
+                'max:20',
+                Rule::unique('Entidad', 'cif')->ignore($entidad->id)
+            ],
+            'tipo' => 'sometimes|required|string|max:50',
+            'direccion' => 'sometimes|required|string|max:255',
+            'telefono' => 'sometimes|nullable|string|max:20',
+            'persona_contacto' => 'sometimes|required|string|max:150',
+            'familias_atendidas' => 'sometimes|required|integer|min:0'
         ]);
+
+        $entidad->update($datos);
 
         return response()->json([
             'mensaje' => 'Entidad actualizada correctamente',

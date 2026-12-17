@@ -5,6 +5,8 @@ namespace App\Http\Controllers\api;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Usuario;
+use Illuminate\Validation\Rule;
+
 
 class UsuarioController extends Controller
 {
@@ -22,15 +24,17 @@ class UsuarioController extends Controller
      */
     public function store(Request $request)
     {
-        $usuario = Usuario::create([
-            'nombre' => $request->input('nombre'),
-            'apellidos' => $request->input('apellidos'),
-            'email' => $request->input('email'),
-            'password' => $request->input('password'),
-            'telefono' => $request->input('telefono'),
-            'rol' => $request->input('rol'),
-            'entidad_id' => $request->input('entidad_id')
+        $datos = $request->validate([
+            'nombre' => 'required|string|max:150',
+            'apellidos' => 'required|string|max:150',
+            'email' => 'required|email|unique:Usuario,email',
+            'password' => 'required|string|min:8',
+            'telefono' => 'nullable|string|max:20',
+            'rol' => 'required|in:coordinacion,voluntariado',
+            'entidad_id' => 'nullable|exists:Entidad,id'
         ]);
+
+        $usuario = Usuario::create($datos);
 
         return response()->json([
             'mensaje' => 'Usuario registrado correctamente',
@@ -59,26 +63,34 @@ class UsuarioController extends Controller
     public function update(Request $request, string $id)
     {
         $usuario = Usuario::find($id);
-        if($usuario == null) {
+
+        if ($usuario == null) {
             return response()->json([
                 'mensaje' => 'Usuario no encontrado'
             ], 404);
         }
 
-        $usuario->update([
-            'nombre' => $request->input('nombre'),
-            'apellidos' => $request->input('apellidos'),
-            'email' => $request->input('email'),
-            'password' => $request->input('password'),
-            'telefono' => $request->input('telefono'),
-            'rol' => $request->input('rol'),
-            'entidad_id' => $request->input('entidad_id')
+        $datos = $request->validate([
+            'nombre' => 'sometimes|required|string|max:150',
+            'apellidos' => 'sometimes|required|string|max:150',
+            'email' => [
+                'sometimes',
+                'required',
+                'email',
+                Rule::unique('Usuario', 'email')->ignore($usuario->id)
+            ],
+            'password' => 'sometimes|required|string|min:8',
+            'telefono' => 'sometimes|nullable|string|max:20',
+            'rol' => 'sometimes|required|in:coordinacion,voluntariado',
+            'entidad_id' => 'sometimes|nullable|exists:Entidad,id'
         ]);
 
+        $usuario->update($datos);
+
         return response()->json([
-            'mensaje' => 'Usuario registrado correctamente',
+            'mensaje' => 'Usuario actualizado correctamente',
             'usuario' => $usuario
-        ], 201);
+        ], 200);
     }
 
     /**

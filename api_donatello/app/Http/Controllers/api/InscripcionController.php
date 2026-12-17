@@ -23,11 +23,13 @@ class InscripcionController extends Controller
      */
     public function store(Request $request)
     {
-        $inscripcion = Inscripcion::create([
-            'turno_id' => $request->input('turno_id'),
-            'usuario_id' => $request->input('usuario_id'),
-            'estado' => $request->input('estado')
+        $datos = $request->validate([
+            'turno_id' => 'required|exists:Turno,id',
+            'usuario_id' => 'required|exists:Usuario,id',
+            'estado' => 'required|string|max:50'
         ]);
+
+        $inscripcion = Inscripcion::create($datos);
 
         return response()->json([
             'mensaje' => 'Inscripción creada correctamente',
@@ -64,11 +66,13 @@ class InscripcionController extends Controller
             ], 404);
         }
 
-        $inscripcion->update([
-            'turno_id' => $request->input('turno_id'),
-            'usuario_id' => $request->input('usuario_id'),
-            'estado' => $request->input('estado')
+        $datos = $request->validate([
+            'turno_id' => 'sometimes|required|exists:Turno,id',
+            'usuario_id' => 'sometimes|required|exists:Usuario,id',
+            'estado' => 'sometimes|required|string|max:50'
         ]);
+
+        $inscripcion->update($datos);
 
         return response()->json([
             'mensaje' => 'Inscripción actualizada correctamente',

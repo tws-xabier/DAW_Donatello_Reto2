@@ -4,6 +4,8 @@ namespace App\Http\Controllers\api;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\LineaLote;
+use SebastianBergmann\Diff\Line;
 
 class LineaLoteController extends Controller
 {
@@ -12,7 +14,8 @@ class LineaLoteController extends Controller
      */
     public function index()
     {
-        //
+        $lineaLote = LineaLote::all();
+        return response()->json($lineaLote, 200);
     }
 
     /**
@@ -20,7 +23,18 @@ class LineaLoteController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $datos = $request->validate([
+            'cantidad' => 'required|float|min:0',
+            'lote_id' => 'required|integer|exists:Lote,id',
+            'producto_id' => 'required|integer|exists:Producto,id'
+        ]);
+
+        $lineaLote = LineaLote::create($datos);
+
+        return response()->json([
+            'mensaje' => 'Cantidad registrada correctamente',
+            'lineaLote' => $lineaLote
+        ]);
     }
 
     /**
@@ -28,7 +42,14 @@ class LineaLoteController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $lineaLote = LineaLote::find($id);
+        if($lineaLote == null) {
+            return response()->json([
+                'mensaje' => 'Linea lote no econtrada'
+            ], 404);
+        }
+
+        return response()->json($lineaLote, 200);
     }
 
     /**
@@ -36,7 +57,23 @@ class LineaLoteController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $lineaLote = LineaLote::find($id);
+        if($lineaLote == null) {
+            return response()->json([
+                'mensaje' => 'Linea de lote no encontrada'
+            ], 404);
+        }
+
+        $datos = $request->validate([
+            'cantidad' => 'required|float'
+        ]);
+
+        $lineaLote->update($datos);
+
+        return response()->json([
+            'mensaje' => 'Cantidad modificada correctamente',
+            'lineaLote' => $lineaLote
+        ]);
     }
 
     /**
@@ -44,6 +81,16 @@ class LineaLoteController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $lineaLote = LineaLote::find($id);
+        if($lineaLote == null) {
+            return response()->json([
+                'mensaje' => 'Linea de lote no encontrada'
+            ], 404);
+        }
+
+        $lineaLote->delete();
+        return response()->json([
+            'mensaje' => 'Linea de lote eliminada correctamente'
+        ], 200);
     }
 }

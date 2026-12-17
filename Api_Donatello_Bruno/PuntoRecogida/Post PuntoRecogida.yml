@@ -1,0 +1,31 @@
+info:
+  name: Post PuntoRecogida
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:8000/api/PuntoRecogida/
+  body:
+    type: json
+    data: |2-
+        {
+
+          "campania_id": null,
+          "nombre": "Clasesss",
+          "direccion": "Tartanga",
+          "latitud": "43.2924000",
+          "longitud": "-2.9919000",
+          "horario": "L-S 10:00-20:00",
+          "created_at": "2026-12-11T12:16:43.000000Z",
+          "updated_at": "2026-12-11T12:16:43.000000Z",
+          "campania": null
+        }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

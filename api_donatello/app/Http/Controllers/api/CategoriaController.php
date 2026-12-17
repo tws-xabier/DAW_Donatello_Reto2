@@ -5,6 +5,7 @@ namespace App\Http\Controllers\api;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Categoria;
+use Illuminate\Http\Client\ResponseSequence;
 
 class CategoriaController extends Controller
 {
@@ -22,7 +23,16 @@ class CategoriaController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $datos = $request->validate([
+            'nombre' => 'required|string|max:150'
+        ]);
+
+        $categoria = Categoria::create($datos);
+
+        return response()->json([
+            'mensaje' => 'Categoria registrada correctamente',
+            'categoria' => $categoria
+        ], 201);
     }
 
     /**
@@ -45,14 +55,38 @@ class CategoriaController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $categoria = Categoria::find($id);
+        if ($categoria == null) {
+            return response()->json([
+                'mensaje' => 'Categoria no encontrada'
+            ], 404);
+        }
+
+        $datos = $request->validate([
+            'nombre' => 'required|string|max:150'
+        ]);
+
+        $categoria->update($datos);
+
+        return response()->json([
+            'mensaje' => 'Categoria modificada correctamente',
+            'categoria' => $categoria
+        ]);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+   
     public function destroy(string $id)
     {
-        //
+        $categoria = Categoria::find($id);
+        if($categoria == null) {
+            return response()->json([
+                'mensaje' => 'Categoria no encontrada'
+            ], 404);
+        }
+
+        $categoria->delete();
+        return response()->json([
+            'mensaje' => 'Categoria eliminada correctamente'
+        ], 200);
     }
 }

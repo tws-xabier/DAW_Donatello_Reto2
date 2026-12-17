@@ -1,0 +1,29 @@
+info:
+  name: Post Turnos
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://127.0.0.1:8000/api/turnos
+  body:
+    type: json
+    data: |-
+      {
+          "punto_recogida_id": null,
+          "fecha": "2026-12-12T00:00:00.000000Z",
+          "hora_inicio": "08:00:00",
+          "hora_fin": "14:00:00",
+          "tarea": "almacen",
+          "plazas": 6,
+          "created_at": "2026-12-11T12:18:10.000000Z",
+          "updated_at": "2026-12-11T12:18:10.000000Z"
+        }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,26 @@
+info:
+  name: Modificar Inscripciones
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://127.0.0.1:8000/api/inscripciones
+  body:
+    type: json
+    data: |2-
+       {
+          "turno_id": 1,
+          "usuario_id": 1,
+          "estado": "inscrito",
+          "created_at": "2026-12-11T12:18:10.000000Z",
+          "updated_at": "2026-12-11T12:18:10.000000Z"
+        }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

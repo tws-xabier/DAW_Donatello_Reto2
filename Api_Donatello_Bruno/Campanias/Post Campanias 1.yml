@@ -1,0 +1,31 @@
+info:
+  name: Post Campanias
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:8000/api/campanias/
+  body:
+    type: json
+    data: |2-
+        {
+
+          "nombre": "Grupo 2",
+          "descripcion": "Campaña de recogida de alimentos no perecederos para las fiestas navideñas.",
+          "fecha_inicio": "2026-12-01T00:00:00.000000Z",
+          "fecha_fin": "2026-12-23T00:00:00.000000Z",
+          "objetivo_kg": "5000.00",
+          "imagen": "campanias/navidad.jpg",
+          "publicada": true,
+          "created_at": "2026-12-11T12:16:43.000000Z",
+          "updated_at": "2026-12-11T12:16:43.000000Z"
+        }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

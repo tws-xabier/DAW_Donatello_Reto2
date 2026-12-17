@@ -1,0 +1,30 @@
+info:
+  name: Crear Entidades
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:8000/api/entidades
+  body:
+    type: json
+    data: |-
+      {
+          "nombre": "Entidad De Prueba",
+          "cif": "R4800001X",
+          "tipo": "parroquia",
+          "direccion": "Plaza Prueba",
+          "telefono": "123456789",
+          "persona_contacto": "Prueba Persona",
+          "familias_atendidas": 35,
+          "created_at": "2026-12-11T12:18:08.000000Z",
+          "updated_at": "2026-12-11T12:18:08.000000Z"
+        }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

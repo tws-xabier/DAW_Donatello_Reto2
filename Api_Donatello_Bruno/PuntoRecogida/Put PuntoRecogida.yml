@@ -1,0 +1,30 @@
+info:
+  name: Put PuntoRecogida
+  type: http
+  seq: 1
+
+http:
+  method: PUT
+  url: http://localhost:8000/api/PuntoRecogida/5
+  body:
+    type: json
+    data: |2-
+        {
+          "campania_id": null,
+          "nombre": "Clas",
+          "direccion": "Tartangap",
+          "latitud": "43.2924000",
+          "longitud": "-2.9919000",
+          "horario": "L-S 10:00-20:00",
+          "created_at": "2026-12-15T10:21:49.000000Z",
+          "updated_at": "2026-12-15T10:21:49.000000Z",
+          "campania": null
+        }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

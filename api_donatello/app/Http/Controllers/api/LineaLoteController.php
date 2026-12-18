@@ -24,17 +24,17 @@ class LineaLoteController extends Controller
     public function store(Request $request)
     {
         $datos = $request->validate([
-            'cantidad' => 'required|float|min:0',
-            'lote_id' => 'required|integer|exists:Lote,id',
-            'producto_id' => 'required|integer|exists:Producto,id'
+            'cantidad' => 'required|numeric|min:0',
+            'lote_id' => 'required|integer|exists:lote,id',
+            'producto_id' => 'required|integer|exists:producto,id'
         ]);
 
         $lineaLote = LineaLote::create($datos);
 
         return response()->json([
             'mensaje' => 'Cantidad registrada correctamente',
-            'lineaLote' => $lineaLote
-        ]);
+            'LineaLote' => $lineaLote
+        ], 201);
     }
 
     /**
@@ -65,7 +65,9 @@ class LineaLoteController extends Controller
         }
 
         $datos = $request->validate([
-            'cantidad' => 'required|float'
+            'cantidad' => 'required|numeric|min:0',
+            'lote_id' => 'required|integer|exists:lote,id',
+            'producto_id' => 'required|integer|exists:producto,id'
         ]);
 
         $lineaLote->update($datos);

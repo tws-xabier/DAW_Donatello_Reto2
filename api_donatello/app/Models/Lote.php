@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\EstadoLote;
 use Illuminate\Database\Eloquent\Model;
 
 class Lote extends Model
@@ -10,7 +11,10 @@ class Lote extends Model
 
     protected $fillable = ['entidad_id', 'usuario_id', 'fecha_entrega', 'estado'];
 
-    protected $casts = ['fecha_entrega' => 'date'];
+    protected $casts = [
+        'fecha_entrega' => 'date',
+        'estado' => EstadoLote::class,
+        ];
 
     public function entidad()
     {

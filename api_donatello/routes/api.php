@@ -12,11 +12,16 @@ use App\Http\Controllers\api\LineaDonacionController;
 use App\Http\Controllers\api\PuntoRecogidaController;
 use App\Http\Controllers\api\CategoriaController;
 use App\Http\Controllers\api\LineaLoteController;
+use App\Http\Controllers\api\LoteController;
+use App\Http\Controllers\api\ProductoController;
 
 Route::apiResource('categorias', CategoriaController::class)->parameters(['categorias' => 'id']);
 
 Route::apiResource('LineaLote', LineaLoteController::class)->parameters(['LineaLote' => 'id']);
 
+Route::apiResource('productos', ProductoController::class)->parameters(['productos' => 'id']);
+
+Route::apiResource('lotes', LoteController::class)->parameters(['lotes' => 'id']);
 
 Route::apiResource('usuarios', UsuarioController::class)->parameters(['usuarios' => 'id']);
 

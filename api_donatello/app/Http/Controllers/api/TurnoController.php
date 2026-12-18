@@ -28,7 +28,7 @@ class TurnoController extends Controller
             'fecha' => 'required|date',
             'hora_inicio' => 'required|date_format:H:i',
             'hora_fin' => 'required|date_format:H:i|after:hora_inicio',
-            'tarea' => 'required|string|max:255',
+            'tarea' => 'required|in:reparto,recogida,almacen',
             'plazas' => 'required|integer|min:1'
         ]);
 
@@ -74,7 +74,7 @@ class TurnoController extends Controller
             'fecha' => 'sometimes|required|date',
             'hora_inicio' => 'sometimes|required|date_format:H:i',
             'hora_fin' => 'sometimes|required|date_format:H:i|after:hora_inicio',
-            'tarea' => 'sometimes|required|string|max:255',
+            'tarea' => 'required|in:reparto,recogida,almacen',
             'plazas' => 'sometimes|required|integer|min:1'
         ]);
 

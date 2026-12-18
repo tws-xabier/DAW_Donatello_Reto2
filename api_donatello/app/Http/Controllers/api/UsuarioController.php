@@ -30,7 +30,7 @@ class UsuarioController extends Controller
             'email' => 'required|email|unique:Usuario,email',
             'password' => 'required|string|min:8',
             'telefono' => 'nullable|string|max:20',
-            'rol' => 'required|in:coordinacion,voluntariado',
+            'rol' => 'required|in:coordinacion,voluntariado,entidad',
             'entidad_id' => 'nullable|exists:Entidad,id'
         ]);
 

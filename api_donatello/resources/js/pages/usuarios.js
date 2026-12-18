@@ -2,7 +2,7 @@ import { api } from '../api.js';
 
 async function cargarUsuarios() {
     try {
-        const usuarios = await api('/usuarios');
+        const usuarios = await api('/api/usuarios');
 
         const tabla = document.getElementById('tablaUsuarios');
 

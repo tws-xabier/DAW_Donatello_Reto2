@@ -28,7 +28,7 @@ class EntidadController extends Controller
         $datos = $request->validate([
             'nombre' => 'required|string|max:150',
             'cif' => 'required|string|max:20|unique:Entidad,cif',
-            'tipo' => 'required|string|max:50',
+            'tipo' => 'required|in:parroquia,asociacion,servicios_sociales,otra',
             'direccion' => 'required|string|max:255',
             'telefono' => 'nullable|string|max:20',
             'persona_contacto' => 'required|string|max:150',
@@ -81,7 +81,7 @@ class EntidadController extends Controller
                 'max:20',
                 Rule::unique('Entidad', 'cif')->ignore($entidad->id)
             ],
-            'tipo' => 'sometimes|required|string|max:50',
+            'tipo' => 'sometimes|required|in:parroquia,asociacion,servicios_sociales,otra',
             'direccion' => 'sometimes|required|string|max:255',
             'telefono' => 'sometimes|nullable|string|max:20',
             'persona_contacto' => 'sometimes|required|string|max:150',

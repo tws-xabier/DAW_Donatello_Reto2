@@ -26,7 +26,7 @@ class InscripcionController extends Controller
         $datos = $request->validate([
             'turno_id' => 'required|exists:Turno,id',
             'usuario_id' => 'required|exists:Usuario,id',
-            'estado' => 'required|string|max:50'
+            'estado' => 'required|in:inscrito,ausente,asistio',
         ]);
 
         $inscripcion = Inscripcion::create($datos);
@@ -69,7 +69,7 @@ class InscripcionController extends Controller
         $datos = $request->validate([
             'turno_id' => 'sometimes|required|exists:Turno,id',
             'usuario_id' => 'sometimes|required|exists:Usuario,id',
-            'estado' => 'sometimes|required|string|max:50'
+            'estado' => 'sometimes|required|in:inscrito,ausente,asistio'
         ]);
 
         $inscripcion->update($datos);
